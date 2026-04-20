@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedCannis — Representantes Oficiais de Cannabis Medicinal</title>
+<meta name="description" content="Ganhe comissões indicando acesso legal à cannabis medicinal. Programa de representantes MedCannis — 100% legal, RDC 660/22 ANVISA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --verde:#1a7a4a;
+  --verde-dark:#0d5c35;
+  --verde-deeper:#07421f;
+  --verde-light:#e8f5ee;
+  --amarelo:#d4a017;
+  --amarelo-light:#f5e6a3;
+  --branco:#ffffff;
+  --cinza:#f7f7f5;
+  --text:#1a1a18;
+  --muted:#5a5a54;
+  --border:#e0e0d8;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--verde);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-weight:900;
+  color:#fff;font-size:18px;letter-spacing:-1px;
+}
+.logo-text{font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.2rem;color:var(--verde-dark)}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:0.9rem;font-weight:400;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--verde)}
+.nav-guia{
+  display:flex;align-items:center;gap:6px;
+  color:var(--amarelo)!important;font-weight:500!important;
+}
+.nav-cta{
+  background:var(--verde);color:#fff!important;
+  padding:10px 22px;border-radius:50px;font-weight:500!important;
+  transition:background 0.2s,transform 0.1s!important;
+}
+.nav-cta:hover{background:var(--verde-dark)!important;transform:translateY(-1px)}
+.menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.menu-toggle span{display:block;width:24px;height:2px;background:var(--text);transition:0.3s}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(135deg, var(--verde-deeper) 0%, var(--verde-dark) 50%, var(--verde) 100%);
+  display:flex;align-items:center;
+  padding:100px 2rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:500px;height:500px;border-radius:50%;
+  border:80px solid rgba(255,255,255,0.04);
+}
+.hero::after{
+  content:'';position:absolute;bottom:-150px;left:-80px;
+  width:400px;height:400px;border-radius:50%;
+  border:60px solid rgba(255,255,255,0.03);
+}
+.hero-inner{
+  max-width:1100px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);
+  color:var(--amarelo-light);font-size:11px;font-weight:500;letter-spacing:0.1em;
+  padding:6px 16px;border-radius:50px;margin-bottom:1.5rem;
+  text-transform:uppercase;
+}
+.hero-badge::before{content:'✓';font-size:10px}
+.hero h1{
+  font-family:'Montserrat',sans-serif;
+  font-size:3.2rem;font-weight:900;line-height:1.1;
+  color:#fff;margin-bottom:1.5rem;
+}
+.hero h1 span{color:var(--amarelo)}
+.hero-sub{
+  font-size:1.05rem;color:rgba(255,255,255,0.75);
+  line-height:1.8;margin-bottom:2.5rem;max-width:460px;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:#fff;color:var(--verde-dark);
+  padding:14px 30px;border-radius:50px;
+  font-weight:500;font-size:0.95rem;text-decoration:none;
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:inline-block;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.btn-outline{
+  border:1.5px solid rgba(255,255,255,0.4);color:#fff;
+  padding:14px 30px;border-radius:50px;
+  font-weight:400;font-size:0.95rem;text-decoration:none;
+  transition:border-color 0.2s,background 0.2s;
+  display:inline-block;
+}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.08)}
+.hero-img{
+  position:relative;border-radius:24px;overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,0.3);
+}
+.hero-img img{width:100%;height:420px;object-fit:cover;display:block}
+.hero-img-badge{
+  position:absolute;bottom:20px;left:20px;right:20px;
+  background:rgba(7,66,31,0.9);backdrop-filter:blur(10px);
+  border-radius:12px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.hero-img-badge-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:var(--amarelo);display:flex;align-items:center;
+  justify-content:center;font-size:18px;flex-shrink:0;
+}
+.hero-img-badge-text strong{display:block;color:#fff;font-size:0.9rem;font-weight:500}
+.hero-img-badge-text span{color:rgba(255,255,255,0.6);font-size:0.78rem}
+
+/* NÚMEROS */
+.numeros{
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:3rem 2rem;
+}
+.numeros-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;
+  text-align:center;
+}
+.num-item{}
+.num-valor{
+  font-family:'Montserrat',sans-serif;
+  font-size:2.4rem;font-weight:900;color:var(--verde-dark);
+  display:block;margin-bottom:4px;
+}
+.num-label{font-size:0.82rem;color:var(--muted);line-height:1.4}
+
+/* SEÇÃO GENÉRICA */
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-tag{
+  display:inline-block;
+  font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--verde);margin-bottom:0.75rem;
+}
+.section-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:2.2rem;font-weight:900;line-height:1.2;
+  margin-bottom:1rem;
+}
+.section-sub{color:var(--muted);line-height:1.8;max-width:560px}
+
+/* COMO FUNCIONA */
+.como-funciona{background:var(--cinza)}
+.steps{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:0;margin-top:3rem;position:relative;
+}
+.steps::before{
+  content:'';position:absolute;top:28px;left:10%;right:10%;height:2px;
+  background:linear-gradient(90deg,var(--verde-light),var(--verde),var(--verde-light));
+  z-index:0;
+}
+.step{text-align:center;position:relative;z-index:1;padding:0 0.5rem}
+.step-num{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--verde-dark);color:#fff;
+  font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.3rem;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.25rem;border:3px solid #fff;
+  box-shadow:0 4px 16px rgba(13,92,53,0.3);
+}
+.step-icon{font-size:1.4rem;margin-bottom:0.5rem;display:block}
+.step h4{font-size:0.88rem;font-weight:500;margin-bottom:6px;line-height:1.4}
+.step p{font-size:0.78rem;color:var(--muted);line-height:1.6}
+
+/* GANHOS */
+.ganhos{background:#fff}
+.ganhos-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:center;margin-top:3rem;
+}
+.ganhos-cards{display:flex;flex-direction:column;gap:1rem}
+.ganho-card{
+  background:var(--cinza);border-radius:16px;padding:1.5rem;
+  border:1px solid var(--border);
+  display:flex;gap:1.25rem;align-items:flex-start;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.ganho-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+.ganho-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--verde-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.ganho-card h4{font-size:1rem;font-weight:500;margin-bottom:4px}
+.ganho-card p{font-size:0.85rem;color:var(--muted);line-height:1.6}
+
+/* CALCULADORA */
+.calc-box{
+  background:var(--verde-deeper);border-radius:24px;
+  padding:2.5rem;color:#fff;
+}
+.calc-box h3{
+  font-family:'Montserrat',sans-serif;
+  font-size:1.4rem;font-weight:700;margin-bottom:0.5rem;
+}
+.calc-box .calc-sub{color:rgba(255,255,255,0.6);font-size:0.85rem;margin-bottom:2rem}
+.slider-group{margin-bottom:1.5rem}
+.slider-label{
+  display:flex;justify-content:space-between;
+  font-size:0.85rem;color:rgba(255,255,255,0.7);margin-bottom:8px;
+}
+.slider-label strong{color:var(--amarelo)}
+input[type=range]{
+  width:100%;height:4px;border-radius:2px;
+  accent-color:var(--amarelo);
+  background:rgba(255,255,255,0.15);
+}
+.calc-resultado{
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+  border-radius:14px;padding:1.5rem;text-align:center;margin-top:1.5rem;
+}
+.calc-resultado-label{
+  font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.5);margin-bottom:8px;
+}
+.calc-resultado-valor{
+  font-family:'Montserrat',sans-serif;
+  font-size:2.6rem;font-weight:900;color:var(--amarelo);
+}
+.calc-resultado-sub{font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:6px}
+.calc-disclaimer{font-size:0.72rem;color:rgba(255,255,255,0.35);margin-top:1rem;line-height:1.6}
+
+/* PRODUTOS */
+.produtos{background:var(--cinza)}
+.produtos-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.25rem;margin-top:3rem;
+}
+.prod-card{
+  background:#fff;border-radius:16px;padding:1.75rem;
+  border:1px solid var(--border);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.prod-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.1)}
+.prod-emoji{font-size:2rem;margin-bottom:1rem;display:block}
+.prod-card h4{font-size:1rem;font-weight:500;margin-bottom:6px}
+.prod-card p{font-size:0.83rem;color:var(--muted);line-height:1.6;margin-bottom:1rem}
+.prod-tag{
+  display:inline-block;
+  background:var(--verde-light);color:var(--verde-dark);
+  font-size:0.72rem;font-weight:500;padding:4px 12px;border-radius:50px;
+}
+
+/* MODELO LEGAL */
+.legal{
+  background:var(--verde-deeper);color:#fff;
+}
+.legal-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:center;
+}
+.legal h2{
+  font-family:'Montserrat',sans-serif;
+  font-size:2.2rem;font-weight:900;margin-bottom:1rem;
+}
+.legal p{color:rgba(255,255,255,0.7);line-height:1.8;margin-bottom:1.5rem}
+.legal-cards{display:flex;flex-direction:column;gap:1rem}
+.legal-card{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  border-radius:14px;padding:1.25rem 1.5rem;
+  display:flex;gap:1rem;align-items:flex-start;
+}
+.legal-card-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.legal-card h4{font-size:0.95rem;font-weight:500;color:#fff;margin-bottom:4px}
+.legal-card p{font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.6}
+.aviso-legal{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;padding:1.25rem 1.5rem;margin-top:2rem;
+  font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.7;
+}
+.aviso-legal strong{color:rgba(255,255,255,0.7)}
+
+/* DEPOIMENTOS */
+.depoimentos{background:#fff}
+.dep-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.dep-card{
+  background:var(--cinza);border-radius:16px;padding:1.75rem;
+  border:1px solid var(--border);
+}
+.dep-stars{color:var(--amarelo);font-size:0.85rem;margin-bottom:1rem;letter-spacing:2px}
+.dep-text{
+  font-size:0.9rem;color:var(--text);line-height:1.8;
+  font-style:italic;margin-bottom:1.25rem;
+}
+.dep-autor{display:flex;align-items:center;gap:12px}
+.dep-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--verde-light);color:var(--verde-dark);
+  font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.dep-info strong{display:block;font-size:0.88rem;font-weight:500}
+.dep-info span{font-size:0.75rem;color:var(--muted)}
+
+/* FAQ */
+.faq{background:var(--cinza)}
+.faq-list{margin-top:3rem;max-width:720px}
+.faq-item{
+  border-bottom:1px solid var(--border);
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1.25rem 0;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:500;
+  color:var(--text);
+}
+.faq-q:hover{color:var(--verde)}
+.faq-icon{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--verde-light);color:var(--verde-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;transition:transform 0.3s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.3s;
+  font-size:0.88rem;color:var(--muted);line-height:1.8;
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.25rem}
+
+/* CTA FINAL */
+.cta-final{
+  background:linear-gradient(135deg,var(--verde-dark),var(--verde));
+  padding:6rem 2rem;text-align:center;
+}
+.cta-final h2{
+  font-family:'Montserrat',sans-serif;
+  font-size:2.8rem;font-weight:900;color:#fff;margin-bottom:1rem;
+}
+.cta-final h2 span{color:var(--amarelo)}
+.cta-final p{color:rgba(255,255,255,0.75);max-width:480px;margin:0 auto 3rem;line-height:1.8}
+.cta-form{
+  max-width:460px;margin:0 auto;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px;padding:2rem;
+}
+.cta-form h3{
+  font-family:'Montserrat',sans-serif;
+  font-size:1.2rem;color:#fff;margin-bottom:1.5rem;font-weight:700;
+}
+.form-group{margin-bottom:1rem}
+.form-group input{
+  width:100%;padding:13px 16px;border-radius:10px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:rgba(255,255,255,0.1);color:#fff;
+  font-family:'Montserrat',sans-serif;font-size:0.9rem;
+  transition:border-color 0.2s;
+}
+.form-group input::placeholder{color:rgba(255,255,255,0.45)}
+.form-group input:focus{
+  outline:none;border-color:var(--amarelo);
+  background:rgba(255,255,255,0.15);
+}
+.btn-submit{
+  width:100%;padding:14px;border-radius:10px;border:none;
+  background:var(--amarelo);color:var(--verde-deeper);
+  font-family:'Montserrat',sans-serif;font-weight:500;font-size:1rem;
+  cursor:pointer;transition:background 0.2s,transform 0.1s;
+  margin-top:0.5rem;
+}
+.btn-submit:hover{background:#c49010;transform:translateY(-1px)}
+.form-disclaimer{
+  font-size:0.72rem;color:rgba(255,255,255,0.4);
+  margin-top:1rem;line-height:1.6;text-align:center;
+}
+
+/* FOOTER */
+footer{
+  background:var(--verde-deeper);
+  padding:3rem 2rem 2rem;border-top:1px solid rgba(255,255,255,0.08);
+}
+.footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+  padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.footer-brand .logo-text{color:#fff}
+.footer-desc{font-size:0.83rem;color:rgba(255,255,255,0.5);line-height:1.8;margin-top:1rem}
+.footer-col h5{
+  font-size:0.8rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;
+  color:rgba(255,255,255,0.4);margin-bottom:1rem;
+}
+.footer-col a{
+  display:block;font-size:0.85rem;color:rgba(255,255,255,0.6);
+  text-decoration:none;margin-bottom:0.6rem;transition:color 0.2s;
+}
+.footer-col a:hover{color:#fff}
+.footer-bottom{
+  max-width:1100px;margin:1.5rem auto 0;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p{font-size:0.78rem;color:rgba(255,255,255,0.3)}
+.footer-anvisa{
+  font-size:0.72rem;color:rgba(255,255,255,0.3);
+  max-width:1100px;margin:1rem auto 0;line-height:1.7;
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-content{animation:fadeUp 0.8s ease both}
+.hero-img-wrap{animation:fadeUp 0.8s 0.2s ease both}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:68px;left:0;right:0;
+    background:#fff;flex-direction:column;padding:1.5rem 2rem;gap:1.25rem;
+    border-bottom:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,0.1)}
+  .nav-links.open{display:flex}
+  .menu-toggle{display:flex}
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .hero{padding:90px 1.5rem 3rem}
+  .hero h1{font-size:2.2rem}
+  .hero-img{display:none}
+  .numeros-inner{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr;gap:1.5rem}
+  .steps::before{display:none}
+  .ganhos-grid{grid-template-columns:1fr}
+  .produtos-grid{grid-template-columns:1fr}
+  .legal-grid{grid-template-columns:1fr}
+  .dep-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .section-title{font-size:1.8rem}
+  .cta-final h2{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-mark">M</div>
+    <span class="logo-text">MedCannis</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#como-funciona">Como Funciona</a>
+    <a href="#ganhos">Ganhos</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#faq">FAQ</a>
+    <a href="#guia" class="nav-guia">📋 Guia Completo</a>
+    <a href="#cadastro" class="nav-cta">Tornar-se Representante</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Conformidade total · RDC 660/22 ANVISA</div>
+      <h1>Seja um Representante na Área de <span>Cannabis Medicinal</span> e Ganhe Comissões</h1>
+      <p class="hero-sub">Modelo de representação comercial 100% legal para acesso à cannabis medicinal no Brasil. Comissões por indicação. Sem estoque, sem investimento inicial, sem risco.</p>
+      <div class="hero-btns">
+        <a href="#cadastro" class="btn-primary">Quero ser representante</a>
+        <a href="#como-funciona" class="btn-outline">Como funciona</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?w=800&q=80" alt="Consulta médica cannabis medicinal" loading="lazy">
+        <div class="hero-img-badge">
+          <div class="hero-img-badge-icon">🌿</div>
+          <div class="hero-img-badge-text">
+            <strong>873 mil pacientes ativos no Brasil</strong>
+            <span>Mercado de R$971 milhões em 2025 · Kaya Mind</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<div class="numeros">
+  <div class="numeros-inner">
+    <div class="num-item">
+      <span class="num-valor">873k</span>
+      <span class="num-label">Pacientes ativos<br>no Brasil (2025)</span>
+    </div>
+    <div class="num-item">
+      <span class="num-valor">R$971M</span>
+      <span class="num-label">Faturamento do setor<br>em 2025</span>
+    </div>
+    <div class="num-item">
+      <span class="num-valor">+8,4%</span>
+      <span class="num-label">Crescimento<br>ano a ano</span>
+    </div>
+    <div class="num-item">
+      <span class="num-valor">85%</span>
+      <span class="num-label">Dos municípios brasileiros<br>já têm pacientes</span>
+    </div>
+  </div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<section class="como-funciona" id="como-funciona">
+  <div class="container">
+    <span class="section-tag">passo a passo</span>
+    <h2 class="section-title">Como funciona a representação</h2>
+    <p class="section-sub">Em cinco passos simples você começa a gerar comissões sem sair de casa.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <span class="step-icon">📋</span>
+        <h4>Cadastre-se gratuitamente</h4>
+        <p>Preencha o formulário, receba seu acesso por e-mail e crie seu cupom exclusivo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <span class="step-icon">📣</span>
+        <h4>Compartilhe com sua rede</h4>
+        <p>WhatsApp, Instagram, TikTok — use qualquer canal. Você conhece sua audiência.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <span class="step-icon">💬</span>
+        <h4>MedCannis conecta seu indicado</h4>
+        <p>Nosso agente especializado cuida de tudo 24h — consulta, ANVISA e entrega.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <span class="step-icon">💰</span>
+        <h4>Você recebe sua comissão</h4>
+        <p>Creditada automaticamente no painel. Saque quando quiser, sem burocracia.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <span class="step-icon">🌐</span>
+        <h4>Indique outros e multiplique</h4>
+        <p>Construa sua rede. Cada representante que você indicar também gera comissão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GANHOS -->
+<section class="ganhos" id="ganhos">
+  <div class="container">
+    <div class="ganhos-grid">
+      <div>
+        <span class="section-tag">oportunidade de ganhos</span>
+        <h2 class="section-title">Uma renda que cresce com você</h2>
+        <p class="section-sub" style="margin-bottom:2rem">Comissões diretas pelas suas indicações e comissões indiretas pela rede de representantes que você constrói.</p>
+        <div class="ganhos-cards">
+          <div class="ganho-card">
+            <div class="ganho-icon">🎯</div>
+            <div>
+              <h4>Comissão direta</h4>
+              <p>Ganhe por cada indicado que usar seu cupom e concluir uma compra. Sem teto de ganhos.</p>
+            </div>
+          </div>
+          <div class="ganho-card">
+            <div class="ganho-icon">🌐</div>
+            <div>
+              <h4>Rede de sub-representantes</h4>
+              <p>Indique outros representantes e ganhe sobre as vendas da rede que eles constroem.</p>
+            </div>
+          </div>
+          <div class="ganho-card">
+            <div class="ganho-icon">🔄</div>
+            <div>
+              <h4>Renda recorrente</h4>
+              <p>Pacientes compram periodicamente. Uma indicação pode gerar comissões por meses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="calc-box">
+        <h3>Simule seus ganhos</h3>
+        <p class="calc-sub">Valores ilustrativos. Resultados dependem da sua dedicação.</p>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Representantes na sua rede</span>
+            <strong id="v-rep">10</strong>
+          </div>
+          <input type="range" min="1" max="100" value="10" id="s-rep">
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Vendas por representante/mês</span>
+            <strong id="v-venda">3</strong>
+          </div>
+          <input type="range" min="1" max="20" value="3" id="s-venda">
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Ticket médio por venda</span>
+            <strong id="v-ticket">R$ 800</strong>
+          </div>
+          <input type="range" min="300" max="2000" value="800" step="50" id="s-ticket">
+        </div>
+        <div class="calc-resultado">
+          <div class="calc-resultado-label">Sua estimativa mensal</div>
+          <div class="calc-resultado-valor" id="resultado">R$ 7.920</div>
+          <div class="calc-resultado-sub">33% sobre o volume da sua rede</div>
+        </div>
+        <p class="calc-disclaimer">* Simulação ilustrativa. Ganhos reais dependem exclusivamente da dedicação e audiência de cada representante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section class="produtos" id="produtos">
+  <div class="container">
+    <span class="section-tag">portfólio completo</span>
+    <h2 class="section-title">Produtos para todos os perfis</h2>
+    <p class="section-sub">Do paciente que busca um produto acessível ao que precisa de extração premium — temos a solução certa para cada indicação médica.</p>
+    <div class="produtos-grid">
+      <div class="prod-card">
+        <span class="prod-emoji">🧪</span>
+        <h4>Extrações premium</h4>
+        <p>THC-A Live Resin, Rosin, Badder, Sugar Wax e mais. Para pacientes com indicação de extrações de alta concentração.</p>
+        <span class="prod-tag">Alto ticket</span>
+      </div>
+      <div class="prod-card">
+        <span class="prod-emoji">🍬</span>
+        <h4>Gummies canabinoides</h4>
+        <p>Novidade no mercado brasileiro. Formato acessível e prático que atrai pacientes iniciantes e recorrentes.</p>
+        <span class="prod-tag">Alta rotatividade</span>
+      </div>
+      <div class="prod-card">
+        <span class="prod-emoji">💧</span>
+        <h4>Óleos canabinoides</h4>
+        <p>CBD Broad Spectrum, Full Spectrum, CBG, Delta-8. Alta recorrência de compra por pacientes em tratamento contínuo.</p>
+        <span class="prod-tag">Alta recorrência</span>
+      </div>
+      <div class="prod-card">
+        <span class="prod-emoji">🧴</span>
+        <h4>Pomadas tópicas</h4>
+        <p>Uso dermatológico para dor localizada e inflamação. Ticket acessível com boa aceitação do público.</p>
+        <span class="prod-tag">Ticket acessível</span>
+      </div>
+      <div class="prod-card">
+        <span class="prod-emoji">💨</span>
+        <h4>Cartuchos e refis</h4>
+        <p>Para pacientes que utilizam vaporizadores. Produto de recompra frequente que gera renda recorrente.</p>
+        <span class="prod-tag">Recompra frequente</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELO LEGAL -->
+<section class="legal">
+  <div class="container">
+    <div class="legal-grid">
+      <div>
+        <span class="section-tag" style="color:rgba(255,255,255,0.5)">modelo regulamentado</span>
+        <h2>100% dentro da lei. Sem zona cinzenta.</h2>
+        <p>A Qura opera como plataforma de acesso regulamentado à cannabis medicinal, em conformidade total com a RDC 660/22 da ANVISA. Você representa um modelo sério e transparente.</p>
+        <div class="aviso-legal">
+          <strong>Aviso legal:</strong> A Qura não comercializa produtos derivados de cannabis. Atuamos exclusivamente como plataforma de acesso regulamentado a empresas autorizadas pela ANVISA para importação de produtos dentro da RDC 660/22. Todo o processo de acesso requer consulta médica, prescrição e autorização legal. O conteúdo deste site é informativo e não constitui aconselhamento médico.
+        </div>
+      </div>
+      <div class="legal-cards">
+        <div class="legal-card">
+          <div class="legal-card-icon">⚖️</div>
+          <div>
+            <h4>Representação Comercial Legal</h4>
+            <p>A representação comercial de acesso à cannabis medicinal é atividade legal que conecta pacientes ao processo de acesso. O representante informa e orienta, sem realizar venda direta de produtos.</p>
+          </div>
+        </div>
+        <div class="legal-card">
+          <div class="legal-card-icon">📋</div>
+          <div>
+            <h4>Processo ANVISA completo</h4>
+            <p>Todo paciente passa por consulta médica, prescrição e autorização ANVISA. A Qura gerencia o processo de importação e documentação — você só indica.</p>
+          </div>
+        </div>
+        <div class="legal-card">
+          <div class="legal-card-icon">🏥</div>
+          <div>
+            <h4>Sem venda direta de produtos</h4>
+            <p>Você não precisa estocar, vender ou entregar nada. Você conecta pessoas ao processo de acesso legal. A Qura resolve todo o restante.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos">
+  <div class="container">
+    <span class="section-tag">quem já está na rede</span>
+    <h2 class="section-title">Representantes reais, resultados reais</h2>
+    <div class="dep-grid">
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Comecei indicando para pessoas do meu convívio que já perguntavam sobre cannabis medicinal. Em poucos meses estava com uma renda extra consistente sem mudar minha rotina."</p>
+        <div class="dep-autor">
+          <div class="dep-avatar">MF</div>
+          <div class="dep-info">
+            <strong>Marcos F. — Representante Ativo</strong>
+            <span>São Paulo, SP</span>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"O que me convenceu foi a seriedade do processo. Tudo regulamentado, o paciente é bem atendido e eu posso indicar com confiança. O suporte e os materiais educacionais fazem toda a diferença."</p>
+        <div class="dep-autor">
+          <div class="dep-avatar">CL</div>
+          <div class="dep-info">
+            <strong>Cristiane L. — Representante Ativa</strong>
+            <span>Rio de Janeiro, RJ</span>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Trabalhava com saúde e já conhecia a demanda. A Qura trouxe estrutura para transformar esse conhecimento em renda. O processo é claro e o acompanhamento pelo painel é muito prático."</p>
+        <div class="dep-autor">
+          <div class="dep-avatar">RB</div>
+          <div class="dep-info">
+            <strong>Roberto B. — Representante Ativo</strong>
+            <span>Belo Horizonte, MG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <span class="section-tag">dúvidas frequentes</span>
+    <h2 class="section-title">Perguntas frequentes</h2>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q">Quem pode se tornar representante MedCannis? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Qualquer pessoa maior de 18 anos pode se cadastrar como representante. Não é necessária formação específica na área de saúde. O que mais ajuda é ter uma rede de contatos ou audiência interessada em saúde e bem-estar.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Preciso investir algum valor para começar? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Não. O cadastro é 100% gratuito. Você não precisa comprar estoque, pagar mensalidade ou fazer qualquer investimento inicial. Você só ganha quando indica e converte.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Como funciona a comissão do representante? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Você recebe comissão sobre as vendas realizadas através do seu cupom exclusivo. Além disso, ao indicar outros representantes, você também recebe comissão sobre as vendas da rede que eles constroem.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">O representante vende produtos diretamente? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Não. O representante não vende, não estoca e não entrega nenhum produto. Você indica e orienta sobre o processo de acesso legal. A Qura cuida de toda a parte operacional — consulta médica, processo ANVISA, importação e entrega.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quem pode importar os produtos? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Apenas pacientes com prescrição médica e autorização da ANVISA podem importar produtos de cannabis medicinal no Brasil. Todo o processo é feito dentro da RDC 660/22 — a Qura gerencia esse fluxo com total conformidade legal.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quando e como recebo minhas comissões? <span class="faq-icon">+</span></button>
+        <div class="faq-a">As comissões são creditadas automaticamente no seu painel após a confirmação de cada pedido. Você pode solicitar o saque quando quiser, diretamente pelo painel, de forma simples e sem burocracia.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="cadastro">
+  <div class="container">
+    <h2>Pronto para <span>começar</span>?</h2>
+    <p>Cadastro gratuito. Sem mensalidade. Você só ganha quando indica — e ganha bem.</p>
+    <div class="cta-form">
+      <h3>Solicite seu cadastro</h3>
+      <div class="form-group">
+        <input type="text" placeholder="Seu nome completo" id="inp-nome">
+      </div>
+      <div class="form-group">
+        <input type="email" placeholder="Seu melhor e-mail" id="inp-email">
+      </div>
+      <div class="form-group">
+        <input type="tel" placeholder="Seu WhatsApp (com DDD)" id="inp-tel">
+      </div>
+      <button class="btn-submit" onclick="enviarCadastro()">Quero ser representante →</button>
+      <p class="form-disclaimer">Ao se cadastrar você concorda com os termos do programa de representantes MedCannis. Operação em conformidade com a RDC 660/22 ANVISA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-mark">M</div>
+        <span class="logo-text">MedCannis</span>
+      </a>
+      <p class="footer-desc">Somos representantes oficiais da Qura App — plataforma regulamentada de consultas, importação e documentação ANVISA para cannabis medicinal no Brasil.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navegação</h5>
+      <a href="#inicio">Início</a>
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="#ganhos">Ganhos</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h5>Links Úteis</h5>
+      <a href="#cadastro">Tornar-se Representante</a>
+      <a href="https://leoaluizio.com" target="_blank">Site MedCannis</a>
+      <a href="https://app.quraapp.com.br/parceiro" target="_blank">Painel do Representante</a>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <a href="#">Termos de Uso</a>
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Aviso Legal</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 MedCannis. Todos os direitos reservados.</p>
+    <p>Operação em conformidade com a RDC 660/22 · ANVISA</p>
+  </div>
+  <p class="footer-anvisa">A Qura não comercializa produtos derivados de cannabis. Atuamos exclusivamente como plataforma de acesso regulamentado a empresas autorizadas pela ANVISA para importação de produtos dentro da RDC 660/22. Todos os produtos requerem prescrição médica e autorização da ANVISA. O conteúdo deste site é informativo e não constitui aconselhamento médico.</p>
+</footer>
+
+<script>
+// MENU MOBILE
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{
+  navLinks.classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>navLinks.classList.remove('open'));
+});
+
+// CALCULADORA
+function calc(){
+  const rep=+document.getElementById('s-rep').value;
+  const venda=+document.getElementById('s-venda').value;
+  const ticket=+document.getElementById('s-ticket').value;
+  document.getElementById('v-rep').textContent=rep;
+  document.getElementById('v-venda').textContent=venda;
+  document.getElementById('v-ticket').textContent='R$ '+ticket.toLocaleString('pt-BR');
+  const total=Math.round(rep*venda*ticket*0.33);
+  document.getElementById('resultado').textContent='R$ '+total.toLocaleString('pt-BR');
+}
+document.getElementById('s-rep').addEventListener('input',calc);
+document.getElementById('s-venda').addEventListener('input',calc);
+document.getElementById('s-ticket').addEventListener('input',calc);
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+
+// FORM
+function enviarCadastro(){
+  const nome=document.getElementById('inp-nome').value.trim();
+  const email=document.getElementById('inp-email').value.trim();
+  const tel=document.getElementById('inp-tel').value.trim();
+  if(!nome||!email||!tel){
+    alert('Por favor preencha todos os campos.');return;
+  }
+  const msg=encodeURIComponent('Olá! Gostaria de me cadastrar como representante MedCannis.\n\nNome: '+nome+'\nE-mail: '+email+'\nWhatsApp: '+tel);
+  window.open('https://wa.me/5511975001251?text='+msg,'_blank');
+}
+
+// NAVBAR SCROLL
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  if(window.scrollY>20){
+    nav.style.boxShadow='0 2px 20px rgba(0,0,0,0.08)';
+  }else{
+    nav.style.boxShadow='none';
+  }
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.ganho-card,.prod-card,.dep-card,.legal-card,.step').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
